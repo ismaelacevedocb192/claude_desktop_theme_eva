@@ -1,0 +1,7 @@
+{
+  "name": "claude_desktop_theme_eva",
+  "owner": { "name": "ismaelacevedocb192" },
+  "plugins": [
+    { "name": "eva-01", "source": "./", "description": "Tema Evangelion Unit-01 con fondo de pantalla MAGI en vivo." }
+  ]
+}
