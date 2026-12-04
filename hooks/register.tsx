@@ -54,9 +54,14 @@ const node = (cx: number, cy: number, num: string, name: string, label: string, 
 }
 
 // Fondo: panal NERV + pantalla MAGI en vivo al centro, tenue para dejar leer lo de encima.
+const bands = Array.from({ length: 16 }, (_, i) =>
+  `<rect class="band" x="${i * 100}" width="101" height="900" fill="url(#h)" style="animation-delay:-${(i * 0.15).toFixed(2)}s"/>`,
+).join('\n')
+
 const scene = (m: Magi) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
 <style>
-.hx{stroke:#ff8a1f;opacity:.16;animation:pulse 7s ease-in-out infinite}
+.hx{stroke:#ff8a1f;opacity:.55}
+.band{animation:wave 2.4s ease-in-out infinite}
 .scan{fill:#9bff1f;opacity:.06;animation:sweep 14s linear infinite}
 .blink{animation:b 2.4s ease-in-out infinite}
 .edge{animation:edge 2.4s ease-in-out infinite}
@@ -66,13 +71,13 @@ const scene = (m: Magi) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
 .d1{animation-delay:0s}
 .d2{animation-delay:-0.8s}
 .d3{animation-delay:-1.6s}
-@keyframes pulse{0%,100%{opacity:.10}50%{opacity:.22}}
+@keyframes wave{0%,100%{opacity:.25}15%{opacity:.85}30%{opacity:.4}45%{opacity:1}70%{opacity:.3}}
 @keyframes sweep{0%{transform:translateY(-120px)}100%{transform:translateY(960px)}}
 @keyframes b{0%,100%{opacity:1}50%{opacity:.45}}
 </style>
 <defs><pattern id="h" width="84" height="48.5" patternUnits="userSpaceOnUse"><path class="hx" fill="none" stroke-width="1.2" d="M0 24.25L14 0H42L56 24.25L42 48.5H14ZM56 24.25H84"/></pattern></defs>
 <rect width="1600" height="900" fill="#0d0a14"/>
-<rect fill="url(#h)" width="1600" height="900"/>
+${bands}
 <g opacity="0.8" transform="translate(440 90) scale(2.4)">
 <text x="150" y="14" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#ff8a1f" letter-spacing="4">MAGI SYSTEM</text>
 <line x1="20" y1="20" x2="280" y2="20" stroke="#ff8a1f" stroke-opacity="0.5"/>
@@ -88,7 +93,7 @@ ${node(216, 196, '3', 'CASPER', 'COMPACTACIÓN', m.ctxPercent, `${k(m.ctxTokens)
 const LOOK: ThemeSetArgs = {
   colors: theme,
   overrideColorScheme: 'dark',
-  backdrop: { scene: 'nerv-hex' },
+  backdrop: { scene: 'nerv-hex', glass: false },
   style: {
     UserMessage: { backgroundColor: '#3b226688', color: '#f3edff', radius: 6, borderColor: '#5fbf00', borderWidth: 1, paddingX: 14, paddingY: 10 },
     AssistantMessage: { backgroundColor: '#0d0a1466', color: '#efe9fb', radius: 6, borderColor: '#ff8a1f', borderWidth: 1, paddingX: 14, paddingY: 10 },
