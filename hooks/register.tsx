@@ -93,7 +93,7 @@ ${node(216, 196, '3', 'CASPER', 'COMPACTACIÓN', m.ctxPercent, `${k(m.ctxTokens)
 const LOOK: ThemeSetArgs = {
   colors: theme,
   overrideColorScheme: 'dark',
-  backdrop: { scene: 'nerv-hex', glass: false },
+  backdrop: { scene: 'nerv-hex', glass: { blur: 0, tint: '#0d0a14', opacity: 0.22 } },
   style: {
     UserMessage: { backgroundColor: '#3b226688', color: '#f3edff', radius: 6, borderColor: '#5fbf00', borderWidth: 1, paddingX: 14, paddingY: 10 },
     AssistantMessage: { backgroundColor: '#0d0a1466', color: '#efe9fb', radius: 6, borderColor: '#ff8a1f', borderWidth: 1, paddingX: 14, paddingY: 10 },
